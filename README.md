@@ -5,9 +5,19 @@
 Xcode build GUI (xcbg) is a native Mac frontend for [xcb](https://github.com/bentford/xcb).
 One window, one tab per workspace, each with its own log of build, test, and app output.
 
-![xcbg streaming app logs from two simulators side by side](docs/screenshots/SCR-20261211-ssiy-2.png)
+![xcbg streaming app logs from two simulators side by side](docs/screenshots/xcbg.png)
 
-## Run it
+## Install
+
+Download `xcbg-macos-universal.zip` from the [latest release](https://github.com/bentford/xcbg/releases/latest), unzip it, and move `xcbg.app` to `/Applications`. It includes xcb, so you don't need to install xcb separately. You still need Xcode and `xcbeautify` (`brew install xcbeautify`).
+
+The app is ad-hoc signed, not notarized, so macOS blocks it the first time. Either open it, then click **Open Anyway** in System Settings → Privacy & Security, or clear the quarantine flag:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/xcbg.app
+```
+
+## Run it from source
 
 ```bash
 scripts/run.sh            # build xcbg.app (with xcb inside) and open it
@@ -18,7 +28,8 @@ swift test                # unit tests
 
 `scripts/bundle.sh` builds `build/xcbg.app`. It builds xcb from source (`XCB_SRC`,
 default `~/Devel/xcb`) into `.build/xcb` and copies it to `Contents/Helpers/xcb`.
-If xcb's release build fails to link (seen with Xcode 27.2), it falls back to a debug
+To use a prebuilt xcb instead, set `XCB_BIN` (the release workflow passes the binary from xcb's release; see
+`CONTRIBUTING.md`). If xcb's release build fails to link (seen with Xcode 27.2), it falls back to a debug
 build of xcb. You can also open `Package.swift` in Xcode, but that runs the bare
 executable without the bundled xcb, so it falls back to `~/bin/xcb` (or `XCBG_XCB`).
 
